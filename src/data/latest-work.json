@@ -1,0 +1,44 @@
+[
+  {
+    "id": "1",
+    "title": "Modern Architectural Staircase",
+    "category": "Structural & Finishes",
+    "mediaType": "image",
+    "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=80"
+  },
+  {
+    "id": "2",
+    "title": "Luxury Bathroom & Shower Niche",
+    "category": "Premium Interiors",
+    "mediaType": "image",
+    "src": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80"
+  },
+  {
+    "id": "3",
+    "title": "Custom Kitchen & Geometric Backsplash",
+    "category": "Kitchen & Cabinetry",
+    "mediaType": "image",
+    "src": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800&q=80"
+  },
+  {
+    "id": "4",
+    "title": "Turnkey Residential Construction",
+    "category": "Civil Construction",
+    "mediaType": "image",
+    "src": "/images/blankimage.jpg"
+  },
+  {
+    "id": "5",
+    "title": "Contemporary Villa Floating Steps",
+    "category": "Architectural Detailing",
+    "mediaType": "image",
+    "src": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
+  },
+  {
+    "id": "6",
+    "title": "Exterior Natural Stone Cladding",
+    "category": "Elevation & Facade",
+    "mediaType": "image",
+    "src": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80"
+  }
+]
