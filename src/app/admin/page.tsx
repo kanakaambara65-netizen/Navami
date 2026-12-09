@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   Lock,
@@ -19,6 +19,7 @@ import {
   ExternalLink,
   Pencil,
   X,
+  FolderPlus,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -26,21 +27,12 @@ import {
   loadLatestWork,
   saveLatestWorkDraft,
   clearLatestWorkDraft,
+  type LatestWorkData,
   type LatestWorkItem,
 } from "@/lib/latestWorkStore";
 
 const ADMIN_PIN = process.env.NEXT_PUBLIC_ADMIN_PIN || "navami2026";
 const SESSION_AUTH_KEY = "navami_admin_unlocked";
-
-const PRESET_CATEGORIES = [
-  "Structural & Finishes",
-  "Premium Interiors",
-  "Kitchen & Cabinetry",
-  "Civil Construction",
-  "Architectural Detailing",
-  "Elevation & Facade",
-  "Turnkey Villa",
-];
 
 function compressImageToDataUrl(file: File): Promise<string> {
   return new Promise((resolve, reject) => {
@@ -77,14 +69,26 @@ export default function AdminLatestWorkPage() {
   const [pinInput, setPinInput] = useState("");
   const [pinError, setPinError] = useState("");
 
+  const [categories, setCategories] = useState<string[]>([
+    "Interiors",
+    "Exteriors",
+    "Construction",
+    "Architecture",
+  ]);
   const [items, setItems] = useState<LatestWorkItem[]>([]);
   const [isDraft, setIsDraft] = useState(false);
+  const [filterCategory, setFilterCategory] = useState<string>("All Projects");
 
-  // Add / Edit form state
+  // Category creation state
+  const [newCategoryName, setNewCategoryName] = useState("");
+  const [categoryMessage, setCategoryMessage] = useState("");
+
+  // Add / Edit item form state
   const [editingId, setEditingId] = useState<string | null>(null);
   const [mediaType, setMediaType] = useState<"image" | "video">("image");
   const [title, setTitle] = useState("");
-  const [category, setCategory] = useState("Turnkey Villa");
+  const [category, setCategory] = useState("Interiors");
+  const [description, setDescription] = useState("");
   const [src, setSrc] = useState("");
   const [poster, setPoster] = useState("");
   const [formNotice, setFormNotice] = useState("");
@@ -100,9 +104,24 @@ export default function AdminLatestWorkPage() {
       }
     }
     const loaded = loadLatestWork();
-    setItems(loaded.items);
+    setCategories(loaded.data.categories);
+    setItems(loaded.data.items);
+    if (loaded.data.categories.length > 0) {
+      setCategory(loaded.data.categories[0]);
+    }
     setIsDraft(loaded.isDraft);
   }, []);
+
+  const persistDraft = (nextCategories: string[], nextItems: LatestWorkItem[]) => {
+    const payload: LatestWorkData = {
+      categories: nextCategories,
+      items: nextItems,
+    };
+    setCategories(nextCategories);
+    setItems(nextItems);
+    saveLatestWorkDraft(payload);
+    setIsDraft(true);
+  };
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
@@ -121,17 +140,52 @@ export default function AdminLatestWorkPage() {
     setPinInput("");
   };
 
-  const updateItems = (next: LatestWorkItem[]) => {
-    setItems(next);
-    saveLatestWorkDraft(next);
-    setIsDraft(true);
+  const handleAddCategory = (e: React.FormEvent) => {
+    e.preventDefault();
+    const trimmed = newCategoryName.trim();
+    if (!trimmed) return;
+
+    const exists = categories.some(
+      (c) => c.toLowerCase() === trimmed.toLowerCase()
+    );
+    if (exists) {
+      setCategoryMessage(`Category "${trimmed}" already exists.`);
+      return;
+    }
+
+    const nextCategories = [...categories, trimmed];
+    persistDraft(nextCategories, items);
+    setCategory(trimmed);
+    setNewCategoryName("");
+    setCategoryMessage(`Added new category "${trimmed}".`);
+  };
+
+  const handleDeleteCategory = (catToDelete: string) => {
+    if (categories.length <= 1) {
+      setCategoryMessage("You must keep at least one category.");
+      return;
+    }
+
+    const nextCategories = categories.filter((c) => c !== catToDelete);
+    const fallbackCategory = nextCategories[0];
+    const nextItems = items.map((item) =>
+      item.category === catToDelete ? { ...item, category: fallbackCategory } : item
+    );
+
+    persistDraft(nextCategories, nextItems);
+    if (category === catToDelete) setCategory(fallbackCategory);
+    if (filterCategory === catToDelete) setFilterCategory("All Projects");
+    setCategoryMessage(
+      `Removed "${catToDelete}". Any existing items were moved to "${fallbackCategory}".`
+    );
   };
 
   const resetForm = () => {
     setEditingId(null);
     setMediaType("image");
     setTitle("");
-    setCategory("Turnkey Villa");
+    setCategory(categories[0] || "Interiors");
+    setDescription("");
     setSrc("");
     setPoster("");
     setFormNotice("");
@@ -168,14 +222,16 @@ export default function AdminLatestWorkPage() {
         `Video path set to /videos/${cleanName}. Remember to copy "${file.name}" into your project's public/videos/${cleanName} folder before pushing to GitHub.`
       );
     } else {
-      setFormNotice("Please choose an image (.jpg, .png, .webp) or video (.mp4, .webm) file.");
+      setFormNotice(
+        "Please choose an image (.jpg, .png, .webp) or video (.mp4, .webm) file."
+      );
     }
   };
 
   const handleSubmitItem = (e: React.FormEvent) => {
     e.preventDefault();
     if (!title.trim() || !category.trim() || !src.trim()) {
-      setFormNotice("Please fill in Title, Category, and Media Source.");
+      setFormNotice("Please fill in House Title, Category, and Media Source.");
       return;
     }
 
@@ -186,13 +242,14 @@ export default function AdminLatestWorkPage() {
               ...item,
               title: title.trim(),
               category: category.trim(),
+              description: description.trim(),
               mediaType,
               src: src.trim(),
               poster: poster.trim() || undefined,
             }
           : item
       );
-      updateItems(next);
+      persistDraft(categories, next);
       resetForm();
       return;
     }
@@ -201,12 +258,13 @@ export default function AdminLatestWorkPage() {
       id: Date.now().toString(),
       title: title.trim(),
       category: category.trim(),
+      description: description.trim(),
       mediaType,
       src: src.trim(),
       poster: poster.trim() || undefined,
     };
 
-    updateItems([newItem, ...items]);
+    persistDraft(categories, [newItem, ...items]);
     resetForm();
   };
 
@@ -215,30 +273,35 @@ export default function AdminLatestWorkPage() {
     setMediaType(item.mediaType);
     setTitle(item.title);
     setCategory(item.category);
+    setDescription(item.description || "");
     setSrc(item.src);
     setPoster(item.poster || "");
     setFormNotice("");
     window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
-  const moveItem = (index: number, direction: -1 | 1) => {
+  const moveItem = (id: string, direction: -1 | 1) => {
+    const index = items.findIndex((i) => i.id === id);
     const target = index + direction;
-    if (target < 0 || target >= items.length) return;
+    if (index < 0 || target < 0 || target >= items.length) return;
     const next = [...items];
     const [removed] = next.splice(index, 1);
     next.splice(target, 0, removed);
-    updateItems(next);
+    persistDraft(categories, next);
   };
 
   const deleteItem = (id: string) => {
-    updateItems(items.filter((item) => item.id !== id));
+    persistDraft(
+      categories,
+      items.filter((item) => item.id !== id)
+    );
     if (editingId === id) resetForm();
   };
 
   const handleSaveJsonFile = async () => {
-    const jsonString = JSON.stringify(items, null, 2) + "\n";
+    const payload: LatestWorkData = { categories, items };
+    const jsonString = JSON.stringify(payload, null, 2) + "\n";
 
-    // Use native File System Access API when available (Chrome/Edge)
     const win = window as unknown as {
       showSaveFilePicker?: (opts: unknown) => Promise<{
         createWritable: () => Promise<{
@@ -267,12 +330,10 @@ export default function AdminLatestWorkPage() {
         );
         return;
       } catch (err) {
-        // User cancelled save dialog
         if ((err as Error)?.name === "AbortError") return;
       }
     }
 
-    // Fallback: standard browser download
     const blob = new Blob([jsonString], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
@@ -286,18 +347,27 @@ export default function AdminLatestWorkPage() {
   };
 
   const handleCopyJson = async () => {
-    await navigator.clipboard.writeText(JSON.stringify(items, null, 2));
+    const payload: LatestWorkData = { categories, items };
+    await navigator.clipboard.writeText(JSON.stringify(payload, null, 2));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
 
   const handleResetToPublished = () => {
     const published = clearLatestWorkDraft();
-    setItems(published);
+    setCategories(published.categories);
+    setItems(published.items);
     setIsDraft(false);
+    setFilterCategory("All Projects");
+    setCategoryMessage("");
     setSaveMessage("Reverted to published src/data/latest-work.json.");
     resetForm();
   };
+
+  const displayedItems = useMemo(() => {
+    if (filterCategory === "All Projects") return items;
+    return items.filter((i) => i.category === filterCategory);
+  }, [items, filterCategory]);
 
   return (
     <main className="min-h-screen bg-[#f8f9fa] flex flex-col">
@@ -313,7 +383,8 @@ export default function AdminLatestWorkPage() {
               Latest Work Admin
             </h1>
             <p className="text-xs sm:text-sm text-[#2f3d4d]/70 mb-6">
-              Enter your admin PIN to add, edit, or reorder photos &amp; videos in{" "}
+              Enter your admin PIN to manage categories, add photos &amp; videos,
+              and update house descriptions in{" "}
               <span className="font-semibold text-[#2f3d4d]">Our Latest Work</span>.
             </p>
 
@@ -386,11 +457,77 @@ export default function AdminLatestWorkPage() {
               </div>
             </div>
 
-            {/* Add / Edit Card */}
+            {/* Category Manager Card */}
+            <div className="bg-white rounded-[28px] p-6 sm:p-8 shadow-sm border border-[#dbd0be]/50">
+              <div className="flex items-center gap-2 mb-4">
+                <FolderPlus size={18} className="text-[#c86931]" />
+                <h2 className="font-serif font-bold text-xl text-[#2f3d4d]">
+                  Categories ({categories.length})
+                </h2>
+              </div>
+
+              <div className="flex flex-wrap gap-2.5 mb-5">
+                {categories.map((cat) => {
+                  const count = items.filter((i) => i.category === cat).length;
+                  return (
+                    <div
+                      key={cat}
+                      className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#f8f9fa] border border-[#dbd0be] text-xs font-semibold text-[#2f3d4d]"
+                    >
+                      <span>{cat}</span>
+                      <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-[#2f3d4d]/10 text-[#2f3d4d]">
+                        {count}
+                      </span>
+                      {categories.length > 1 && (
+                        <button
+                          type="button"
+                          onClick={() => handleDeleteCategory(cat)}
+                          title={`Delete ${cat}`}
+                          aria-label={`Delete category ${cat}`}
+                          className="text-[#2f3d4d]/50 hover:text-red-600 transition-colors ml-0.5"
+                        >
+                          <X size={13} />
+                        </button>
+                      )}
+                    </div>
+                  );
+                })}
+              </div>
+
+              <form
+                onSubmit={handleAddCategory}
+                className="flex flex-col sm:flex-row gap-3 max-w-lg"
+              >
+                <input
+                  type="text"
+                  value={newCategoryName}
+                  onChange={(e) => setNewCategoryName(e.target.value)}
+                  placeholder="Create a new category (e.g. Renovations)"
+                  className="flex-1 px-4 py-2.5 rounded-full border border-[#dbd0be]/80 bg-[#f8f9fa] text-sm text-[#2f3d4d] focus:outline-none focus:border-[#6d8fa3]"
+                />
+                <button
+                  type="submit"
+                  className="inline-flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-full bg-[#2f3d4d] hover:bg-[#c86931] text-white text-xs font-bold uppercase tracking-wider transition-colors shrink-0"
+                >
+                  <Plus size={14} />
+                  <span>Create Category</span>
+                </button>
+              </form>
+
+              {categoryMessage && (
+                <p className="mt-3 text-xs text-[#6d8fa3] font-medium">
+                  {categoryMessage}
+                </p>
+              )}
+            </div>
+
+            {/* Add / Edit House Media Card */}
             <div className="bg-white rounded-[28px] p-6 sm:p-8 shadow-md border border-[#dbd0be]/50">
               <div className="flex items-center justify-between mb-6">
                 <h2 className="font-serif font-bold text-xl text-[#2f3d4d]">
-                  {editingId ? "Edit Media Item" : "Add Photo or Video"}
+                  {editingId
+                    ? "Edit House / Project Item"
+                    : "Add Photo or Video to Category"}
                 </h2>
                 {editingId && (
                   <button
@@ -456,14 +593,14 @@ export default function AdminLatestWorkPage() {
                       htmlFor="admin-title"
                       className="block text-xs font-bold uppercase tracking-wider text-[#2f3d4d] mb-2"
                     >
-                      Project Title *
+                      House / Project Title *
                     </label>
                     <input
                       id="admin-title"
                       type="text"
                       value={title}
                       onChange={(e) => setTitle(e.target.value)}
-                      placeholder="e.g. Modern Villa Elevation"
+                      placeholder="e.g. Begur Lake Modern Villa"
                       className="w-full px-4 py-3 rounded-2xl border border-[#dbd0be]/70 bg-[#f8f9fa] text-sm text-[#2f3d4d] focus:outline-none focus:border-[#6d8fa3]"
                     />
                   </div>
@@ -473,33 +610,39 @@ export default function AdminLatestWorkPage() {
                       htmlFor="admin-category"
                       className="block text-xs font-bold uppercase tracking-wider text-[#2f3d4d] mb-2"
                     >
-                      Category *
+                      Select Category *
                     </label>
-                    <input
+                    <select
                       id="admin-category"
-                      type="text"
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
-                      placeholder="e.g. Turnkey Villa"
                       className="w-full px-4 py-3 rounded-2xl border border-[#dbd0be]/70 bg-[#f8f9fa] text-sm text-[#2f3d4d] focus:outline-none focus:border-[#6d8fa3]"
-                    />
-                    <div className="flex flex-wrap gap-1.5 mt-2">
-                      {PRESET_CATEGORIES.map((cat) => (
-                        <button
-                          key={cat}
-                          type="button"
-                          onClick={() => setCategory(cat)}
-                          className={`text-[10px] px-2.5 py-1 rounded-full font-semibold transition-colors ${
-                            category === cat
-                              ? "bg-[#2f3d4d] text-white"
-                              : "bg-[#dbd0be]/30 text-[#2f3d4d]/75 hover:bg-[#dbd0be]/60"
-                          }`}
-                        >
+                    >
+                      {categories.map((cat) => (
+                        <option key={cat} value={cat}>
                           {cat}
-                        </button>
+                        </option>
                       ))}
-                    </div>
+                    </select>
                   </div>
+                </div>
+
+                {/* House Description */}
+                <div>
+                  <label
+                    htmlFor="admin-description"
+                    className="block text-xs font-bold uppercase tracking-wider text-[#2f3d4d] mb-2"
+                  >
+                    House / Project Description
+                  </label>
+                  <textarea
+                    id="admin-description"
+                    rows={3}
+                    value={description}
+                    onChange={(e) => setDescription(e.target.value)}
+                    placeholder="Describe the house (e.g. 30x40 G+2 duplex villa in Begur with natural stone facade, Italian modular kitchen, and double-height living area)..."
+                    className="w-full px-4 py-3 rounded-2xl border border-[#dbd0be]/70 bg-[#f8f9fa] text-sm text-[#2f3d4d] focus:outline-none focus:border-[#6d8fa3] resize-y"
+                  />
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -569,7 +712,7 @@ export default function AdminLatestWorkPage() {
                     Save Changes to Project
                   </h3>
                   <p className="text-xs sm:text-sm text-white/75 max-w-2xl">
-                    Your edits preview immediately in this browser. To publish them for all visitors, save{" "}
+                    Your categories, images, and house descriptions preview immediately in this browser. To publish for all visitors, save{" "}
                     <code className="bg-white/10 px-1.5 py-0.5 rounded text-[#dbd0be]">
                       src/data/latest-work.json
                     </code>{" "}
@@ -605,95 +748,121 @@ export default function AdminLatestWorkPage() {
               )}
             </div>
 
-            {/* Existing Items Grid */}
+            {/* Existing Items Grid with Category Filter */}
             <div>
-              <h2 className="font-serif font-bold text-xl text-[#2f3d4d] mb-4">
-                Current Items ({items.length})
-              </h2>
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-5">
+                <h2 className="font-serif font-bold text-xl text-[#2f3d4d]">
+                  Current Items ({displayedItems.length})
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {["All Projects", ...categories].map((cat) => (
+                    <button
+                      key={cat}
+                      type="button"
+                      onClick={() => setFilterCategory(cat)}
+                      className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-colors ${
+                        filterCategory === cat
+                          ? "bg-[#2f3d4d] text-white"
+                          : "bg-white text-[#2f3d4d]/75 border border-[#dbd0be] hover:border-[#2f3d4d]/40"
+                      }`}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+              </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {items.map((item, idx) => (
-                  <div
-                    key={item.id}
-                    className="bg-white rounded-[24px] overflow-hidden border border-[#dbd0be]/50 shadow-sm flex flex-col"
-                  >
-                    <div className="relative aspect-[4/3] bg-[#2f3d4d]/10">
-                      {item.mediaType === "video" ? (
-                        <video
-                          src={item.src}
-                          poster={item.poster}
-                          muted
-                          playsInline
-                          controls
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img
-                          src={item.src}
-                          alt={item.title}
-                          className="w-full h-full object-cover"
-                        />
-                      )}
-                      <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#2f3d4d]/85 text-white text-[10px] font-bold uppercase tracking-wider">
-                        {item.mediaType === "video" ? "Video" : "Photo"}
-                      </span>
-                    </div>
-
-                    <div className="p-4 flex-1 flex flex-col justify-between gap-3">
-                      <div>
-                        <span className="inline-block text-[10px] font-bold text-[#c86931] uppercase tracking-wider mb-1">
-                          {item.category}
+                {displayedItems.map((item) => {
+                  const realIndex = items.findIndex((i) => i.id === item.id);
+                  return (
+                    <div
+                      key={item.id}
+                      className="bg-white rounded-[24px] overflow-hidden border border-[#dbd0be]/50 shadow-sm flex flex-col"
+                    >
+                      <div className="relative aspect-[4/3] bg-[#2f3d4d]/10">
+                        {item.mediaType === "video" ? (
+                          <video
+                            src={item.src}
+                            poster={item.poster}
+                            muted
+                            playsInline
+                            controls
+                            className="w-full h-full object-cover"
+                          />
+                        ) : (
+                          /* eslint-disable-next-line @next/next/no-img-element */
+                          <img
+                            src={item.src}
+                            alt={item.title}
+                            className="w-full h-full object-cover"
+                          />
+                        )}
+                        <span className="absolute top-3 left-3 px-3 py-1 rounded-full bg-[#2f3d4d]/85 text-white text-[10px] font-bold uppercase tracking-wider">
+                          {item.mediaType === "video" ? "Video" : "Photo"}
                         </span>
-                        <h3 className="font-bold text-sm text-[#2f3d4d] leading-snug">
-                          {item.title}
-                        </h3>
                       </div>
 
-                      <div className="flex items-center justify-between pt-3 border-t border-[#dbd0be]/40">
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => moveItem(idx, -1)}
-                            disabled={idx === 0}
-                            aria-label="Move up"
-                            className="p-2 rounded-lg hover:bg-[#f8f9fa] text-[#2f3d4d] disabled:opacity-30"
-                          >
-                            <ArrowUp size={15} />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => moveItem(idx, 1)}
-                            disabled={idx === items.length - 1}
-                            aria-label="Move down"
-                            className="p-2 rounded-lg hover:bg-[#f8f9fa] text-[#2f3d4d] disabled:opacity-30"
-                          >
-                            <ArrowDown size={15} />
-                          </button>
+                      <div className="p-4 flex-1 flex flex-col justify-between gap-3">
+                        <div>
+                          <span className="inline-block text-[10px] font-bold text-[#c86931] uppercase tracking-wider mb-1">
+                            {item.category}
+                          </span>
+                          <h3 className="font-bold text-sm text-[#2f3d4d] leading-snug mb-1">
+                            {item.title}
+                          </h3>
+                          {item.description && (
+                            <p className="text-xs text-[#2f3d4d]/70 line-clamp-2 leading-relaxed">
+                              {item.description}
+                            </p>
+                          )}
                         </div>
 
-                        <div className="flex items-center gap-1">
-                          <button
-                            type="button"
-                            onClick={() => startEdit(item)}
-                            aria-label="Edit item"
-                            className="p-2 rounded-lg hover:bg-[#f8f9fa] text-[#6d8fa3] hover:text-[#2f3d4d]"
-                          >
-                            <Pencil size={15} />
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => deleteItem(item.id)}
-                            aria-label="Delete item"
-                            className="p-2 rounded-lg hover:bg-red-50 text-red-500"
-                          >
-                            <Trash2 size={15} />
-                          </button>
+                        <div className="flex items-center justify-between pt-3 border-t border-[#dbd0be]/40">
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => moveItem(item.id, -1)}
+                              disabled={realIndex <= 0}
+                              aria-label="Move up"
+                              className="p-2 rounded-lg hover:bg-[#f8f9fa] text-[#2f3d4d] disabled:opacity-30"
+                            >
+                              <ArrowUp size={15} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => moveItem(item.id, 1)}
+                              disabled={realIndex >= items.length - 1}
+                              aria-label="Move down"
+                              className="p-2 rounded-lg hover:bg-[#f8f9fa] text-[#2f3d4d] disabled:opacity-30"
+                            >
+                              <ArrowDown size={15} />
+                            </button>
+                          </div>
+
+                          <div className="flex items-center gap-1">
+                            <button
+                              type="button"
+                              onClick={() => startEdit(item)}
+                              aria-label="Edit item"
+                              className="p-2 rounded-lg hover:bg-[#f8f9fa] text-[#6d8fa3] hover:text-[#2f3d4d]"
+                            >
+                              <Pencil size={15} />
+                            </button>
+                            <button
+                              type="button"
+                              onClick={() => deleteItem(item.id)}
+                              aria-label="Delete item"
+                              className="p-2 rounded-lg hover:bg-red-50 text-red-500"
+                            >
+                              <Trash2 size={15} />
+                            </button>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           </div>

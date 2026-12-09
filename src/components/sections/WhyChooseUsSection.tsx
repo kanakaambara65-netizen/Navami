@@ -33,14 +33,14 @@ export default function WhyChooseUsSection() {
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-2 mb-4">
             <div className="w-8 h-px bg-[#dbd0be]" />
-            <span className="text-[#dbd0be] text-[11px] font-bold tracking-[0.22em] uppercase">The Navami Standard</span>
+            <span className="text-[#dbd0be] text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase">The Navami Standard</span>
             <div className="w-8 h-px bg-[#dbd0be]" />
           </div>
           <motion.h2
             initial={{ opacity: 0, y: 15 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.1 }}
-            className="text-white font-serif font-bold text-3xl sm:text-4xl lg:text-[44px] tracking-tight"
+            className="text-white font-serif font-bold text-[36px] lg:text-[42px] tracking-tight"
           >
             Why Choose Us
           </motion.h2>
@@ -61,7 +61,7 @@ export default function WhyChooseUsSection() {
                 <div className="w-14 h-14 rounded-2xl bg-white/10 border border-[#dbd0be]/30 flex items-center justify-center text-[#dbd0be] group-hover:bg-[#6d8fa3] group-hover:text-white group-hover:border-transparent group-hover:scale-110 transition-all duration-300 mb-4 shadow-md">
                   <Icon size={26} strokeWidth={1.5} />
                 </div>
-                <p className="font-semibold text-sm text-white/95 leading-snug max-w-[160px]">
+                <p className="font-semibold text-[13px] sm:text-[14px] text-white/95 leading-snug max-w-[170px]">
                   {feat.title}
                 </p>
               </motion.div>

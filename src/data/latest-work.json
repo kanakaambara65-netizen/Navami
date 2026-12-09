@@ -1,44 +1,546 @@
-[
-  {
-    "id": "1",
-    "title": "Modern Architectural Staircase",
-    "category": "Structural & Finishes",
-    "mediaType": "image",
-    "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=80"
-  },
-  {
-    "id": "2",
-    "title": "Luxury Bathroom & Shower Niche",
-    "category": "Premium Interiors",
-    "mediaType": "image",
-    "src": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80"
-  },
-  {
-    "id": "3",
-    "title": "Custom Kitchen & Geometric Backsplash",
-    "category": "Kitchen & Cabinetry",
-    "mediaType": "image",
-    "src": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800&q=80"
-  },
-  {
-    "id": "4",
-    "title": "Turnkey Residential Construction",
-    "category": "Civil Construction",
-    "mediaType": "image",
-    "src": "/images/blankimage.jpg"
-  },
-  {
-    "id": "5",
-    "title": "Contemporary Villa Floating Steps",
-    "category": "Architectural Detailing",
-    "mediaType": "image",
-    "src": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
-  },
-  {
-    "id": "6",
-    "title": "Exterior Natural Stone Cladding",
-    "category": "Elevation & Facade",
-    "mediaType": "image",
-    "src": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80"
-  }
-]
+{
+  "categories": [
+    "Interiors",
+    "Exteriors",
+    "Construction",
+    "Architecture"
+  ],
+  "items": [
+    {
+      "id": "1",
+      "title": "Modern Architectural Staircase",
+      "category": "Architecture",
+      "description": "Double-height contemporary residence featuring floating oak treads, seamless glass balustrades, and warm architectural step lighting.",
+      "mediaType": "image",
+      "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=80"
+    },
+    {
+      "id": "2",
+      "title": "Luxury Bathroom & Shower Niche",
+      "category": "Interiors",
+      "description": "Spa-inspired master bath with large-format porcelain slabs, recessed LED shower niches, and brushed brass sanitary fixtures.",
+      "mediaType": "image",
+      "src": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80"
+    },
+    {
+      "id": "3",
+      "title": "Custom Kitchen & Geometric Backsplash",
+      "category": "Interiors",
+      "description": "Bespoke modular Italian kitchen with handleless matte cabinetry, quartz waterfall island, and custom geometric tile backsplash.",
+      "mediaType": "image",
+      "src": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800&q=80"
+    },
+    {
+      "id": "4",
+      "title": "Turnkey Residential Construction",
+      "category": "Construction",
+      "description": "End-to-end G+2 residential villa build with seismic-compliant RCC framing, waterproofed terrace slabs, and supervised milestone execution.",
+      "mediaType": "image",
+      "src": "/images/blankimage.jpg"
+    },
+    {
+      "id": "5",
+      "title": "Contemporary Villa Floating Steps",
+      "category": "Exteriors",
+      "description": "Modern tropical-minimalist villa facade with cantilevered balcony decks, lush perimeter landscaping, and warm evening exterior lighting.",
+      "mediaType": "image",
+      "src": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
+    },
+    {
+      "id": "6",
+      "title": "Exterior Natural Stone Cladding",
+      "category": "Exteriors",
+      "description": "Hand-dressed natural sandstone and basalt elevation cladding paired with weather-resistant timber louvers and frameless glass.",
+      "mediaType": "image",
+      "src": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80"
+    },
+    {
+      "id": "nimage-1",
+      "title": "Layered LED False Ceiling Fit-Out",
+      "category": "Interiors",
+      "description": "Living room interior featuring a dual-tone blue and warm LED recessed false ceiling with an unfinished timber partition.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260316-WA0023.jpg"
+    },
+    {
+      "id": "nimage-2",
+      "title": "Linear LED Cove Ceiling Lounge",
+      "category": "Interiors",
+      "description": "Bright contemporary living space highlighted by a multi-layered recessed false ceiling with linear LED lighting and draped balcony doors.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260316-WA0044.jpg"
+    },
+    {
+      "id": "nimage-3",
+      "title": "Geometric Linear Strip False Ceiling",
+      "category": "Interiors",
+      "description": "Sleek modern ceiling design combining continuous recessed linear profile lights, perimeter warm cove illumination, and twin ceiling fans.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260316-WA0048.jpg"
+    },
+    {
+      "id": "nimage-4",
+      "title": "Wraparound Backlit Ceiling and Wall",
+      "category": "Interiors",
+      "description": "Bedroom interior showcasing a continuous taupe drop ceiling extending down the accent wall with warm recessed backlit cove lighting.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260316-WA0049.jpg"
+    },
+    {
+      "id": "nimage-5",
+      "title": "Sculptural Swirl Cove False Ceiling",
+      "category": "Interiors",
+      "description": "Curved pinwheel-style gypsum false ceiling centerpiece illuminated by warm hidden cove LED strips and crisp white recessed spotlights.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260316-WA0053.jpg"
+    },
+    {
+      "id": "nimage-6",
+      "title": "Recessed Rectangular Cove Ceiling Room",
+      "category": "Interiors",
+      "description": "Clean minimalist room featuring a rectangular tray false ceiling with warm indirect cove lighting, downlights, and a dark timber door.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260316-WA0055.jpg"
+    },
+    {
+      "id": "nimage-7",
+      "title": "Curved Two-Tier Modular Room Ceiling",
+      "category": "Interiors",
+      "description": "Contemporary bedroom corner featuring a rounded two-tier taupe false ceiling with warm cove lighting integrated above seamless modular storage.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260316-WA0058.jpg"
+    },
+    {
+      "id": "nimage-8",
+      "title": "Asymmetric Profile LED Ceiling Design",
+      "category": "Interiors",
+      "description": "Modern flat gypsum ceiling styled with intersecting concentric linear LED profile lights and four compact square recessed spotlights.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260316-WA0060.jpg"
+    },
+    {
+      "id": "nimage-9",
+      "title": "Double-Frame Profile Light Wardrobe Room",
+      "category": "Interiors",
+      "description": "Charcoal-toned bedroom ceiling accented with double concentric warm LED profile frames positioned alongside a sleek reflective sliding wardrobe.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260316-WA0061.jpg"
+    },
+    {
+      "id": "nimage-10",
+      "title": "Floating Oak Vanity Modern Bathroom",
+      "category": "Interiors",
+      "description": "Compact luxury bathroom featuring a floating oak-finish vanity, backlit mirror, open wooden storage shelves, and a frameless glass shower.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260318-WA0019.jpg"
+    },
+    {
+      "id": "nimage-11",
+      "title": "Charcoal Tile and Oak Bathroom",
+      "category": "Interiors",
+      "description": "Modern bathroom pairing matte grey ceramic wall tiles with a floating natural oak drawer vanity and matching mirrored storage cabinet.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260318-WA0020.jpg"
+    },
+    {
+      "id": "nimage-12",
+      "title": "Fluted Mauve Corner Vanity Nook",
+      "category": "Interiors",
+      "description": "Stylish dressing corner featuring a tall pill-shaped backlit mirror above a fluted dusty-mauve vanity desk with matching round ottoman.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260328-WA0025.jpg"
+    },
+    {
+      "id": "nimage-13",
+      "title": "Fluted Wall Panel Modern Bedroom",
+      "category": "Interiors",
+      "description": "Warm minimalist bedroom featuring vertical fluted wall paneling, a floating vanity corner, backlit headboard ledge, and modern black sconces.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260329-WA0001.jpg"
+    },
+    {
+      "id": "nimage-14",
+      "title": "Curved Walnut Media Wall Living",
+      "category": "Interiors",
+      "description": "Bespoke living room media wall combining sculpted walnut veneer curves, textured neutral paneling, and a rounded marble-top console.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260331-WA0011.jpg"
+    },
+    {
+      "id": "nimage-15",
+      "title": "Arched Moulding Teal Sofa Lounge",
+      "category": "Interiors",
+      "description": "Elegant living space featuring arched wall trim with warm brass sconces, a deep teal velvet sofa, and patterned accent rug.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260331-WA0012.jpg"
+    },
+    {
+      "id": "nimage-16",
+      "title": "Sage and Cream Modular Kitchen",
+      "category": "Interiors",
+      "description": "Sleek straight-line modular kitchen with sage-green base drawers, cream overhead cabinetry, backlit glass display units, and geometric backsplash tiles.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260404-WA0013.jpg"
+    },
+    {
+      "id": "nimage-17",
+      "title": "Neutral Sofa Formal Living Lounge",
+      "category": "Interiors",
+      "description": "Refined formal sitting area anchored by cream sofas, olive velvet armchairs, a striped rug, and recessed wall artwork niche.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260513-WA0057.jpg"
+    },
+    {
+      "id": "nimage-18",
+      "title": "Floating Desk Bedroom Study Corner",
+      "category": "Interiors",
+      "description": "Clean bedroom workspace featuring herringbone timber flooring, a sleek black floating desk, tall walnut shelving, and twin upholstered chairs.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260513-WA0061.jpg"
+    },
+    {
+      "id": "nimage-19",
+      "title": "Mint Gloss Parallel Modular Kitchen",
+      "category": "Interiors",
+      "description": "Bright galley kitchen finished in glossy mint-green cabinets, terrazzo backsplash tiles, cream stone countertops, and black glass overhead shutters.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260708-WA0005.jpg"
+    },
+    {
+      "id": "nimage-20",
+      "title": "Oval Cove Ceiling Living Hall",
+      "category": "Interiors",
+      "description": "Spacious apartment hall featuring an elongated oval cove-lit false ceiling, framed botanical wall murals, and a marble-veined TV backdrop.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260708-WA0006.jpg"
+    },
+    {
+      "id": "nimage-21",
+      "title": "Custom Matte Beige Bedroom Wardrobe",
+      "category": "Interiors",
+      "description": "Custom matte beige bedroom wardrobe featuring loft storage, sleek metallic vertical handles, and clean minimalist paneling beside a tall window.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260708-WA0007.jpg"
+    },
+    {
+      "id": "nimage-22",
+      "title": "Mint Glossy Modular Kitchen",
+      "category": "Interiors",
+      "description": "Modern modular kitchen with glossy mint cabinets, tinted glass upper units, black chimney, terrazzo backsplash, and warm under-cabinet LED lighting.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260708-WA0008.jpg"
+    },
+    {
+      "id": "nimage-23",
+      "title": "Bedroom With Sculpted False Ceiling",
+      "category": "Interiors",
+      "description": "Bright bedroom interior featuring a floral false ceiling with warm recessed cove lighting, modern fan, and full-height beige wardrobe.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260708-WA0009.jpg"
+    },
+    {
+      "id": "nimage-24",
+      "title": "Modular Kitchen Sink and Utility",
+      "category": "Interiors",
+      "description": "Streamlined kitchen counter featuring glossy mint cabinetry, black sink, terrazzo-style backsplash, warm task lighting, and integrated washing machine bay.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260708-WA0013.jpg"
+    },
+    {
+      "id": "nimage-25",
+      "title": "Luxury Fluted Panel Master Bedroom",
+      "category": "Interiors",
+      "description": "Contemporary master bedroom showcasing a tufted headboard, fluted accent wall with brass trims, linear sconces, and custom bedside vanity.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260716-WA0006.jpg"
+    },
+    {
+      "id": "nimage-26",
+      "title": "Illuminated Wooden Deck Balcony",
+      "category": "Exteriors",
+      "description": "Evening balcony makeover featuring interlocking wooden deck tiles, warm perimeter strip lighting, decorative lanterns, pebble border, and lush potted plants.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260716-WA0008.jpg"
+    },
+    {
+      "id": "nimage-27",
+      "title": "Fluted Molding Feature Wall Design",
+      "category": "Interiors",
+      "description": "Refined interior accent wall combining classic framed moldings, vertical fluted panels, warm linear sconces, and soft recessed ceiling cove illumination.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260716-WA0011.jpg"
+    },
+    {
+      "id": "nimage-28",
+      "title": "Warm Cove-Lit Living Room",
+      "category": "Interiors",
+      "description": "Inviting living room designed with brown recliner seating, black marble coffee table, molded feature wall, and warm perimeter cove lighting.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260717-WA0003.jpg"
+    },
+    {
+      "id": "nimage-29",
+      "title": "Glossy White and Black Kitchen",
+      "category": "Interiors",
+      "description": "Sleek modern kitchen pairing high-gloss white cabinets and quartz counters with a dramatic black veined backsplash and under-counter lighting.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0009.jpg"
+    },
+    {
+      "id": "nimage-30",
+      "title": "Modular Kitchen With Tall Pantry",
+      "category": "Interiors",
+      "description": "Contemporary parallel kitchen featuring glossy light-toned cabinetry, fluted glass upper shutters, black stone backsplash, and open wicker storage baskets.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0011.jpg"
+    },
+    {
+      "id": "nimage-31",
+      "title": "Fluted TV and Pooja Unit",
+      "category": "Interiors",
+      "description": "Custom living room wall unit integrating a mandala-cut marble-finish pooja cabinet, illuminated display shelves, and backlit curved TV panel.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0013.jpg"
+    },
+    {
+      "id": "nimage-32",
+      "title": "Marble-Finish Vessel Sink Vanity",
+      "category": "Interiors",
+      "description": "Compact dining-area vanity featuring a marble-textured floating cabinet, white ceramic vessel basin, chrome mixer tap, and frameless rounded mirror.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0014.jpg"
+    },
+    {
+      "id": "nimage-33",
+      "title": "Geometric Backlit False Ceiling Hall",
+      "category": "Interiors",
+      "description": "Open living and dining space highlighted by a sculptural geometric false ceiling with warm recessed lighting and classic wall moldings.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0018.jpg"
+    },
+    {
+      "id": "nimage-34",
+      "title": "Fluted Glass Shutter Modular Kitchen",
+      "category": "Interiors",
+      "description": "Bright modular kitchen fitted with glossy white cabinets, dark-framed fluted glass shutters, veined brown stone counters, and a window.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0020.jpg"
+    },
+    {
+      "id": "nimage-35",
+      "title": "High-Gloss White Kitchen Interior",
+      "category": "Interiors",
+      "description": "Modern white modular kitchen featuring a tall pantry unit, fluted glass cabinets, slanted black chimney, and built-in wicker baskets.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0021.jpg"
+    },
+    {
+      "id": "nimage-36",
+      "title": "Floating Wooden TV Console Unit",
+      "category": "Interiors",
+      "description": "Clean living room entertainment wall with a floating white-and-wood TV console, vertical fluted paneling, corner glass vitrine, and cove lighting.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0026.jpg"
+    },
+    {
+      "id": "nimage-37",
+      "title": "Blush and White Modular Kitchen",
+      "category": "Interiors",
+      "description": "Long modern kitchen combining warm blush lower drawers with black profile handles, illuminated fluted-glass pantry, and glossy white loft storage.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0032.jpg"
+    },
+    {
+      "id": "nimage-38",
+      "title": "Backlit Ganesha Foyer Accent Wall",
+      "category": "Interiors",
+      "description": "Welcoming foyer and lounge space featuring a backlit marble Ganesha panel, wooden fluted framing, floating console, and pendant lamps.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0033.jpg"
+    },
+    {
+      "id": "nimage-39",
+      "title": "Pooja and Backlit TV Wall",
+      "category": "Interiors",
+      "description": "Bespoke living room wall combining a laser-cut pooja cabinet, tinted fluted-glass display, curved marble TV backdrop, and wooden louvers.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0053.jpg"
+    },
+    {
+      "id": "nimage-40",
+      "title": "Bronze Mirror Crockery Display Unit",
+      "category": "Interiors",
+      "description": "Stylish dining crockery cabinet featuring backlit fluted-glass upper doors, bronze beveled-mirror backsplash, and handleless white lower storage beside kitchen.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0054.jpg"
+    },
+    {
+      "id": "nimage-41",
+      "title": "Fluted Wood Pooja And TV Unit",
+      "category": "Interiors",
+      "description": "Custom living room wall featuring vertical wood slats, a backlit marble TV panel, and an integrated CNC-cut pooja cabinet.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0055.jpg"
+    },
+    {
+      "id": "nimage-42",
+      "title": "Wooden Jaali Living Room Partition",
+      "category": "Interiors",
+      "description": "Contemporary living room divider crafted with rich wood framing, geometric white lattice panels, display niches, and a cove-lit false ceiling.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0061.jpg"
+    },
+    {
+      "id": "nimage-43",
+      "title": "Glossy Blue Modular Kitchen Counter",
+      "category": "Interiors",
+      "description": "Compact modular kitchen fitted with glossy blue-grey cabinets, fluted glass upper shutters, black marble backsplash, and under-cabinet LED lighting.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0062.jpg"
+    },
+    {
+      "id": "nimage-44",
+      "title": "Modern Kitchen With Tall Pantry",
+      "category": "Interiors",
+      "description": "Sleek kitchen layout showcasing a full-height pantry unit, illuminated dark glass cabinets, white quartz countertop, and pull-out wicker baskets.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0065.jpg"
+    },
+    {
+      "id": "nimage-45",
+      "title": "Marble And Wood TV Console",
+      "category": "Interiors",
+      "description": "Modern living room entertainment wall pairing white veined marble cladding and warm wood slats with backlit floating display shelves.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0067.jpg"
+    },
+    {
+      "id": "nimage-46",
+      "title": "Fluted Bathroom Vanity With Mirror",
+      "category": "Interiors",
+      "description": "Contemporary bathroom vanity featuring a fluted grey drawer cabinet, brushed brass handles, vessel sink, and a backlit round mirror.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0068.jpg"
+    },
+    {
+      "id": "nimage-47",
+      "title": "L-Shaped Slate Modular Kitchen",
+      "category": "Interiors",
+      "description": "Sleek L-shaped kitchen designed with matte slate base cabinets, glossy upper storage, illuminated glass display units, and black granite countertops.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0069.jpg"
+    },
+    {
+      "id": "nimage-48",
+      "title": "Beige Sliding Wardrobe With Loft",
+      "category": "Interiors",
+      "description": "Space-saving bedroom wardrobe combining beige sliding doors, dark walnut framing, overhead loft cabinets, and an open hanging and drawer section.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0070.jpg"
+    },
+    {
+      "id": "nimage-49",
+      "title": "Pastel Blue Modular Kitchen Design",
+      "category": "Interiors",
+      "description": "Bright L-shaped kitchen featuring glossy pastel blue base cabinetry, crisp white loft shutters, wooden open spice shelves, and black countertops.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0072.jpg"
+    },
+    {
+      "id": "nimage-50",
+      "title": "Sage Green U-Shaped Modular Kitchen",
+      "category": "Interiors",
+      "description": "Spacious U-shaped kitchen finished in glossy sage green laminates, black glass overhead shutters, white countertops, and warm under-cabinet strip lighting.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0108.jpg"
+    },
+    {
+      "id": "nimage-51",
+      "title": "Wooden Slat Mandir And TV Pillar",
+      "category": "Interiors",
+      "description": "Multi-functional hall pillar clad in warm wooden battens, housing a serene pooja shelf with brass bells beside a backlit TV unit.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0115.jpg"
+    },
+    {
+      "id": "nimage-52",
+      "title": "Charcoal And Marble Modular Kitchen",
+      "category": "Interiors",
+      "description": "Contemporary L-shaped kitchen combining white marble-finish tall cabinets, dark slate-textured wall units, lit display shelves, and a polished black countertop.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260722-WA0169.jpg"
+    },
+    {
+      "id": "nimage-53",
+      "title": "Neoclassical Living Room Feature Wall",
+      "category": "Interiors",
+      "description": "Luxurious living room showcase featuring backlit wainscoting, marble wall paneling, plush tufted sofas, fluted wood accents, and perimeter cove lighting.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260727-WA0012.jpg"
+    },
+    {
+      "id": "nimage-54",
+      "title": "Moulded Living Room Feature Wall",
+      "category": "Interiors",
+      "description": "Refined living space with classic wall mouldings framing a subtle marble panel, accented by dark wood cladding and soft ceiling lighting.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260731-WA0022.jpg"
+    },
+    {
+      "id": "nimage-55",
+      "title": "Fluted Wood Master Bedroom Suite",
+      "category": "Interiors",
+      "description": "Warm master bedroom featuring a grid-tufted leather headboard, full-height wooden fluted paneling, framed line artwork, and an integrated bedside mirror.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260807-WA0017.jpg"
+    },
+    {
+      "id": "nimage-56",
+      "title": "Double-Height Skylight Atrium Living Space",
+      "category": "Interiors",
+      "description": "Airy double-height residence featuring a recessed false ceiling skylight, tall picture windows, glass mezzanine railings, and warm indirect lighting.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261204-WA0003.jpg"
+    },
+    {
+      "id": "nimage-57",
+      "title": "Backlit Marble False Ceiling Design",
+      "category": "Interiors",
+      "description": "Statement bedroom false ceiling combining a central backlit marble-finish recess, curved gypsum borders, and warm wooden slat accents.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261204-WA0004.jpg"
+    },
+    {
+      "id": "nimage-58",
+      "title": "Cove-Lit Modern Family Living Room",
+      "category": "Interiors",
+      "description": "Comfortable family living room with curved LED cove ceilings, neutral sectional seating, floating TV console, and textured wall cabinetry.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261204-WA0005.jpg"
+    },
+    {
+      "id": "nimage-59",
+      "title": "Marble And Fluted Foyer Console",
+      "category": "Interiors",
+      "description": "Welcoming foyer wall pairing dark fluted panels with white marble cladding, highlighted by a sculptural multi-ring sconce and floating console.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261204-WA0006.jpg"
+    },
+    {
+      "id": "nimage-60",
+      "title": "Wood-Clad Skylight Courtyard Mezzanine",
+      "category": "Interiors",
+      "description": "Sunlit upper lounge overlooking a central cutout beneath a timber-lined skylight, bordered by frameless glass railings and warm stone flooring.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261204-WA0007.jpg"
+    },
+    {
+      "id": "nimage-61",
+      "title": "Louvered Skylight Atrium And Staircase",
+      "category": "Interiors",
+      "description": "Double-height interior courtyard illuminated by a wood-framed louvered skylight, featuring marble stairs, frameless glass balustrades, and sculptural pendant lights.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261204-WA0008.jpg"
+    }
+  ]
+}

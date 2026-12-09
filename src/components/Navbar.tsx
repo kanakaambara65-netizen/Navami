@@ -171,7 +171,7 @@ export default function Navbar() {
                 <button
                   key={link.label}
                   onClick={() => handleNavClick(link.href)}
-                  className={`relative py-1 text-[15px] lg:text-[16px] tracking-wide transition-colors ${
+                  className={`relative py-1 text-[17px] lg:text-[18px] xl:text-[19px] tracking-wide transition-colors ${
                     isActive
                       ? "text-[#c86931] font-bold drop-shadow-sm"
                       : "text-[#2f3d4d]/85 hover:text-[#c86931] font-medium"

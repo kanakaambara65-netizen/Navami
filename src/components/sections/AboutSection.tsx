@@ -26,7 +26,7 @@ export default function AboutSection() {
               className="flex items-center gap-2 mb-5"
             >
               <div className="w-8 h-px bg-[#dbd0be]" />
-              <span className="text-[#6d8fa3] text-[11px] font-bold tracking-[0.22em] uppercase">
+              <span className="text-[#6d8fa3] text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase">
                 Trusted Professionals
               </span>
             </motion.div>
@@ -35,7 +35,7 @@ export default function AboutSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.1 }}
-              className="font-serif font-bold text-3xl sm:text-4xl lg:text-[44px] leading-[1.12] tracking-tight mb-6 text-[#2f3d4d]"
+              className="font-serif font-bold text-[36px] lg:text-[42px] leading-[1.12] tracking-tight mb-6 text-[#2f3d4d]"
             >
               Need Construction?
               <br />
@@ -46,7 +46,7 @@ export default function AboutSection() {
               initial={{ opacity: 0, y: 15 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.2 }}
-              className="space-y-4 text-[15px] leading-relaxed text-[#2f3d4d]/80"
+              className="space-y-4 text-[13px] sm:text-[14px] leading-relaxed text-[#2f3d4d]/80"
             >
               <p>
                 Looking for Bangalore&apos;s finest builders and architects? Our team of professional craftsmen and licensed structural engineers have been delivering turnkey villa construction, elevation design, and luxury residential projects across Bangalore for 7+ years.
@@ -84,7 +84,7 @@ export default function AboutSection() {
                   const el = document.querySelector("#contact");
                   if (el) el.scrollIntoView({ behavior: "smooth" });
                 }}
-                className="inline-flex items-center justify-center gap-3 px-6 sm:px-10 py-3.5 sm:py-4.5 rounded-full bg-[#2f3d4d] hover:bg-[#c86931] text-white font-bold text-sm sm:text-base md:text-[17px] tracking-wide shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group border border-[#dbd0be]/40 w-full sm:w-auto"
+                className="inline-flex items-center justify-center gap-3 px-6 sm:px-10 py-3.5 sm:py-4.5 rounded-full bg-[#2f3d4d] hover:bg-[#c86931] text-white font-bold text-[15px] sm:text-[16px] tracking-wide shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 group border border-[#dbd0be]/40 w-full sm:w-auto"
               >
                 <span>Get Free Estimate</span>
                 <span className="w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-white/20 flex items-center justify-center group-hover:scale-110 transition-transform">

@@ -45,7 +45,7 @@ export default function ContactSection() {
         <div className="text-center mb-12">
           <div className="flex items-center justify-center gap-2 mb-4">
             <div className="w-8 h-px bg-[#dbd0be]" />
-            <span className="text-[#6d8fa3] text-[11px] font-bold tracking-[0.22em] uppercase">Get In Touch</span>
+            <span className="text-[#6d8fa3] text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase">Get In Touch</span>
             <div className="w-8 h-px bg-[#dbd0be]" />
           </div>
 
@@ -53,7 +53,7 @@ export default function ContactSection() {
             initial={{ opacity: 0, y: 15 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.1 }}
-            className="text-[#2f3d4d] font-serif font-bold text-3xl sm:text-4xl lg:text-[44px] tracking-tight leading-[1.1] mb-3"
+            className="text-[#2f3d4d] font-serif font-bold text-[36px] lg:text-[42px] tracking-tight leading-[1.1] mb-3"
           >
             Get in Touch with Us
           </motion.h2>
@@ -62,7 +62,7 @@ export default function ContactSection() {
             initial={{ opacity: 0 }}
             animate={inView ? { opacity: 1 } : {}}
             transition={{ delay: 0.2 }}
-            className="text-sm sm:text-base text-[#2f3d4d]/70 max-w-2xl mx-auto"
+            className="text-[13px] sm:text-[14px] text-[#2f3d4d]/70 max-w-2xl mx-auto"
           >
             Contact us for project advice, architectural consultations, or a FREE site quotation
           </motion.p>
@@ -189,7 +189,7 @@ export default function ContactSection() {
 
                 <button
                   type="submit"
-                  className="w-full sm:w-auto shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2.5 px-6 sm:px-9 py-3 sm:py-3.5 rounded-full bg-[#2f3d4d] hover:bg-[#c86931] text-white font-bold text-xs sm:text-sm md:text-base tracking-wider uppercase shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 border border-[#dbd0be]/30"
+                  className="w-full sm:w-auto shrink-0 whitespace-nowrap inline-flex items-center justify-center gap-2.5 px-6 sm:px-9 py-3 sm:py-3.5 rounded-full bg-[#2f3d4d] hover:bg-[#c86931] text-white font-bold text-[15px] sm:text-[16px] tracking-wider uppercase shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 border border-[#dbd0be]/30"
                 >
                   <span>Submit Enquiry</span>
                   <ArrowUpRight size={16} strokeWidth={2.4} />
@@ -211,13 +211,13 @@ export default function ContactSection() {
               <MapPin size={22} />
             </div>
             <div>
-              <span className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#c86931] block mb-1">
+              <span className="text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.22em] text-[#c86931] block mb-1">
                 Studio &amp; Office Location
               </span>
-              <p className="font-serif font-bold text-base sm:text-lg text-[#2f3d4d] leading-snug">
+              <p className="font-serif font-bold text-[16px] sm:text-[17px] text-[#2f3d4d] leading-snug">
                 C145, Assetz Canvas and Cove, Near Begur Lake, Bangalore – 560068
               </p>
-              <p className="text-xs text-[#2f3d4d]/65 mt-1">
+              <p className="text-[13px] sm:text-[14px] text-[#2f3d4d]/65 mt-1">
                 GSTIN: 29BLNPN7816A1ZV &bull; Open Mon – Sat (9:00 AM – 8:00 PM)
               </p>
             </div>
@@ -227,7 +227,7 @@ export default function ContactSection() {
             href="https://maps.google.com/?q=Assetz+Canvas+and+Cove,+Begur+Lake,+Bangalore+560068"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#2f3d4d] hover:bg-[#c86931] text-white font-bold text-xs sm:text-sm uppercase tracking-wider transition-all shadow-md hover:scale-105 border border-[#dbd0be]/30 group"
+            className="w-full md:w-auto shrink-0 inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-full bg-[#2f3d4d] hover:bg-[#c86931] text-white font-bold text-[15px] sm:text-[16px] uppercase tracking-wider transition-all shadow-md hover:scale-105 border border-[#dbd0be]/30 group"
           >
             <span>Get Directions</span>
             <ArrowUpRight size={16} strokeWidth={2.4} className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

@@ -43,7 +43,7 @@ export default function TestimonialsSection() {
         <div className="text-center mb-16">
           <div className="flex items-center justify-center gap-2 mb-4">
             <div className="w-8 h-px bg-[#dbd0be]" />
-            <span className="text-[#6d8fa3] text-[11px] font-bold tracking-[0.22em] uppercase">Testimonials</span>
+            <span className="text-[#6d8fa3] text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase">Testimonials</span>
             <div className="w-8 h-px bg-[#dbd0be]" />
           </div>
 
@@ -51,7 +51,7 @@ export default function TestimonialsSection() {
             initial={{ opacity: 0, y: 15 }}
             animate={inView ? { opacity: 1, y: 0 } : {}}
             transition={{ delay: 0.1 }}
-            className="text-[#2f3d4d] font-serif font-bold text-3xl sm:text-4xl lg:text-[44px] tracking-tight leading-[1.1]"
+            className="text-[#2f3d4d] font-serif font-bold text-[36px] lg:text-[42px] tracking-tight leading-[1.1]"
           >
             What our clients are saying
           </motion.h2>
@@ -86,17 +86,17 @@ export default function TestimonialsSection() {
                 </div>
 
                 {/* Testimonial Quote */}
-                <p className="text-sm leading-relaxed mb-6 text-[#2f3d4d]/85 italic">
+                <p className="text-[13px] sm:text-[14px] leading-relaxed mb-6 text-[#2f3d4d]/85 italic">
                   &ldquo;{t.quote}&rdquo;
                 </p>
               </div>
 
               {/* Author & Location */}
               <div className="pt-4 border-t border-[#dbd0be]/30">
-                <h4 className="font-bold text-sm text-[#2f3d4d]">
+                <h4 className="font-bold text-[16px] sm:text-[17px] text-[#2f3d4d]">
                   {t.author}
                 </h4>
-                <p className="text-xs text-[#6d8fa3] mt-0.5">
+                <p className="text-[13px] sm:text-[14px] text-[#6d8fa3] mt-0.5">
                   ({t.location})
                 </p>
               </div>

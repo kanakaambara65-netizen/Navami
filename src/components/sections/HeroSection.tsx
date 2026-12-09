@@ -80,14 +80,6 @@ export default function HeroSection() {
             </motion.div>
           </div>
 
-          {/* Top Right Pillars Text Badge */}
-          <div className="hidden xl:flex flex-col items-end text-right text-[11px] font-bold tracking-[0.24em] text-[#2f3d4d] uppercase space-y-1 pt-2 drop-shadow-sm">
-            <span>MODERN</span>
-            <span>SUSTAINABLE</span>
-            <span>FUNCTIONAL</span>
-            <span>TIMELESS</span>
-          </div>
-
         </div>
       </div>
 

@@ -32,7 +32,7 @@ export default function FreeEstimationCtaSection() {
       <div className="relative z-10 max-w-3xl mx-auto">
         <div className="flex items-center justify-center gap-2 mb-4">
           <div className="w-8 h-px bg-[#dbd0be]" />
-          <span className="text-[#dbd0be] text-[11px] font-bold tracking-[0.22em] uppercase">Estimation &amp; Consultation</span>
+          <span className="text-[#dbd0be] text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase">Estimation &amp; Consultation</span>
           <div className="w-8 h-px bg-[#dbd0be]" />
         </div>
 
@@ -41,7 +41,7 @@ export default function FreeEstimationCtaSection() {
           initial={{ opacity: 0, y: 15 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.1 }}
-          className="text-white font-serif font-bold text-2xl xs:text-3xl sm:text-4xl lg:text-5xl tracking-tight mb-4 sm:mb-5 drop-shadow-md leading-[1.15]"
+          className="text-white font-serif font-bold text-[36px] lg:text-[42px] tracking-tight mb-4 sm:mb-5 drop-shadow-md leading-[1.15]"
         >
           Contact Us Today for a FREE Estimation
         </motion.h2>
@@ -51,7 +51,7 @@ export default function FreeEstimationCtaSection() {
           initial={{ opacity: 0, y: 15 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ delay: 0.2 }}
-          className="text-white/85 text-sm sm:text-base leading-relaxed mb-8 max-w-xl mx-auto font-normal"
+          className="text-white/85 text-[13px] sm:text-[14px] leading-relaxed mb-8 max-w-xl mx-auto font-normal"
         >
           Take advantage of our hassle-free, no-obligation estimates! Send us your project requirements, site dimensions, or drawings and we will prepare a detailed proposal.
         </motion.p>
@@ -64,7 +64,7 @@ export default function FreeEstimationCtaSection() {
         >
           <button
             onClick={handleScrollToContact}
-            className="inline-flex items-center justify-center gap-3 sm:gap-4 px-7 sm:px-12 py-3.5 sm:py-5 rounded-full bg-[#c86931] hover:bg-[#b35924] text-white font-bold text-sm sm:text-base md:text-lg tracking-[0.14em] uppercase shadow-2xl transition-all duration-300 hover:scale-105 group border border-white/20 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-3 sm:gap-4 px-7 sm:px-12 py-3.5 sm:py-5 rounded-full bg-[#c86931] hover:bg-[#b35924] text-white font-bold text-[15px] sm:text-[16px] tracking-[0.14em] uppercase shadow-2xl transition-all duration-300 hover:scale-105 group border border-white/20 w-full sm:w-auto"
           >
             <span>Contact Us Now</span>
             <span className="w-7 h-7 sm:w-9 sm:h-9 rounded-full bg-white text-[#c86931] flex items-center justify-center transition-transform group-hover:scale-110 shadow-sm shrink-0">

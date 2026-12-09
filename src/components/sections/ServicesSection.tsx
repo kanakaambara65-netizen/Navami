@@ -84,13 +84,13 @@ export default function ServicesSection() {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <div className="w-8 h-px bg-[#dbd0be]" />
-              <span className="text-[#6d8fa3] text-[11px] font-bold tracking-[0.22em] uppercase">What We Do</span>
+              <span className="text-[#6d8fa3] text-[10px] sm:text-[11px] font-bold tracking-[0.22em] uppercase">What We Do</span>
             </div>
             <motion.h2
               initial={{ opacity: 0, y: 15 }}
               animate={inView ? { opacity: 1, y: 0 } : {}}
               transition={{ delay: 0.1 }}
-              className="text-[#2f3d4d] font-serif font-bold text-3xl sm:text-4xl lg:text-[44px] tracking-tight leading-[1.1]"
+              className="text-[#2f3d4d] font-serif font-bold text-[36px] lg:text-[42px] tracking-tight leading-[1.1]"
             >
               Our Services
             </motion.h2>
@@ -99,7 +99,7 @@ export default function ServicesSection() {
             initial={{ opacity: 0 }}
             animate={inView ? { opacity: 1 } : {}}
             transition={{ delay: 0.2 }}
-            className="text-[#2f3d4d]/70 text-sm leading-relaxed max-w-sm"
+            className="text-[#2f3d4d]/70 text-[13px] sm:text-[14px] leading-relaxed max-w-sm"
           >
             We provide services that set high standards for quality, reliability, durability and value for money.
           </motion.p>
@@ -136,10 +136,10 @@ export default function ServicesSection() {
                 {/* Info */}
                 <div className="p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <h3 className="font-bold text-[15px] text-[#2f3d4d] mb-2 leading-snug">
+                    <h3 className="font-bold text-[16px] sm:text-[17px] text-[#2f3d4d] mb-2 leading-snug">
                       {service.title}
                     </h3>
-                    <p className="text-xs text-[#2f3d4d]/75 leading-relaxed">
+                    <p className="text-[13px] sm:text-[14px] text-[#2f3d4d]/75 leading-relaxed">
                       {service.description}
                     </p>
 
@@ -175,7 +175,7 @@ export default function ServicesSection() {
                   <button
                     type="button"
                     onClick={() => toggleExpand(service.id)}
-                    className="mt-4 inline-flex items-center gap-1.5 text-[#c86931] hover:text-[#b35924] text-xs sm:text-sm font-bold tracking-wide transition-all w-fit cursor-pointer py-1"
+                    className="mt-4 inline-flex items-center gap-1.5 text-[#c86931] hover:text-[#b35924] text-[15px] sm:text-[16px] font-bold tracking-wide transition-all w-fit cursor-pointer py-1"
                   >
                     <span>{isExpanded ? "Show less" : "Learn more"}</span>
                     <ChevronDown
@@ -196,7 +196,7 @@ export default function ServicesSection() {
         <div className="text-center">
           <Link
             href="/services"
-            className="inline-flex items-center justify-center gap-2.5 px-7 sm:px-10 py-3.5 sm:py-4.5 rounded-full bg-[#2f3d4d] hover:bg-[#c86931] text-white font-bold text-sm sm:text-base md:text-[17px] tracking-wide shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 border border-[#dbd0be]/40 w-full sm:w-auto"
+            className="inline-flex items-center justify-center gap-2.5 px-7 sm:px-10 py-3.5 sm:py-4.5 rounded-full bg-[#2f3d4d] hover:bg-[#c86931] text-white font-bold text-[15px] sm:text-[16px] tracking-wide shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 border border-[#dbd0be]/40 w-full sm:w-auto"
           >
             <span>View All Services</span>
             <ArrowUpRight size={17} strokeWidth={2.4} />
