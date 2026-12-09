@@ -7,6 +7,150 @@
   ],
   "items": [
     {
+      "id": "nimage-ext-1",
+      "title": "Sculpted White Curved Facade Render",
+      "category": "Architecture",
+      "description": "3D architectural elevation render of a four-story residence featuring a curved white shell, black vertical louvers, and warm lighting.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260625-WA0023-1.jpg"
+    },
+    {
+      "id": "nimage-ext-2",
+      "title": "Twilight Wood and Jali Elevation",
+      "category": "Architecture",
+      "description": "Evening architectural 3D render showcasing warm LED-lit wood paneling, perforated metal jali screens, and sculpted curved balconies.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260626-WA0009-1.jpg"
+    },
+    {
+      "id": "nimage-ext-3",
+      "title": "Daylight Contemporary Villa 3D Elevation",
+      "category": "Architecture",
+      "description": "Daytime 3D visualization of a modern multi-story home combining timber cladding, decorative jali screens, and lit courtyard planters.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20260626-WA0010-1.jpg"
+    },
+    {
+      "id": "nimage-ext-4",
+      "title": "Stone and Timber Multi-Story Facade",
+      "category": "Exteriors",
+      "description": "Finished multi-story residential facade clad in natural grey stone and warm wood panels with glass balconies and ornate gates.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0009-1.jpg"
+    },
+    {
+      "id": "nimage-ext-5",
+      "title": "Contemporary Grey and Wood Residence",
+      "category": "Exteriors",
+      "description": "Completed three-story contemporary home featuring recessed charcoal framing, backlit vertical wood cladding, stone wall textures, and glass railings.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0010-1.jpg"
+    },
+    {
+      "id": "nimage-ext-6",
+      "title": "Cantilevered Modern Box Villa Exterior",
+      "category": "Exteriors",
+      "description": "Multi-level modern residence featuring a cantilevered grey balcony box, wrap-around terrace planters, and dark granite entrance steps.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0011-1.jpg"
+    },
+    {
+      "id": "nimage-ext-7",
+      "title": "Duplex Balcony Swing House Facade",
+      "category": "Exteriors",
+      "description": "Finished two-story contemporary residence featuring twin balconies with hanging wicker chairs, central stone cladding, and warm facade lighting.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0013-1.jpg"
+    },
+    {
+      "id": "nimage-ext-8",
+      "title": "Tusti Modern Villa Street View",
+      "category": "Exteriors",
+      "description": "Finished three-story Tusti residence highlighting cantilevered terraces, lush rooftop planters, timber ceiling soffits, and a circular roof cutout.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0014-1.jpg"
+    },
+    {
+      "id": "nimage-ext-9",
+      "title": "Terracotta and Wood Corner Residence",
+      "category": "Exteriors",
+      "description": "Completed corner residential building pairing red terracotta stone panels with vertical wood siding, stilt parking, and rooftop solar.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0015-1.jpg"
+    },
+    {
+      "id": "nimage-ext-10",
+      "title": "Tusti Residence Full Corner Elevation",
+      "category": "Exteriors",
+      "description": "Contemporary three-story residence with warm wooden garage doors, exterior stone stairs, glass balconies, and landscaped front planters.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0016-1.jpg"
+    },
+    {
+      "id": "nimage-ext-11",
+      "title": "Pareeckal Twilight Apartment Facade",
+      "category": "Exteriors",
+      "description": "Twilight view of the Pareeckal multi-story residence featuring dark fluted side cladding, glass balconies, and steel parking gates.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0017-1.jpg"
+    },
+    {
+      "id": "nimage-ext-12",
+      "title": "Tusti Villa Cantilevered Terrace View",
+      "category": "Exteriors",
+      "description": "Modern urban villa facade showcasing layered concrete volumes, dark slate accent walls, wooden windows, and lush balcony greenery.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0018-1.jpg"
+    },
+    {
+      "id": "nimage-ext-13",
+      "title": "Red Stone Urban Stilt House",
+      "category": "Exteriors",
+      "description": "Four-level urban home featuring bold terracotta cladding, timber upper-floor paneling, corner glass balconies, and shaded stilt parking.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0019-1.jpg"
+    },
+    {
+      "id": "nimage-ext-14",
+      "title": "Minimalist Stucco and Louver Home",
+      "category": "Exteriors",
+      "description": "Finished modern residence with recessed wooden soffits, vertical metal louver screen, glass balcony railing, and striped paved driveway.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0020-1.jpg"
+    },
+    {
+      "id": "nimage-ext-15",
+      "title": "Pareeckal Illuminated Dusk Front Elevation",
+      "category": "Exteriors",
+      "description": "Dusk elevation of the Pareeckal four-story building with warm recessed balcony lights, black ribbed panels, and brick accents.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0021-1.jpg"
+    },
+    {
+      "id": "nimage-ext-16",
+      "title": "Pareeckal Daylight Multi-Story Facade",
+      "category": "Exteriors",
+      "description": "Daytime front elevation of the Pareeckal apartment building displaying symmetrical glass balconies, dark fluted cladding, and tiled entryway.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0022-1.jpg"
+    },
+    {
+      "id": "nimage-ext-17",
+      "title": "Mixed-Use Showroom Building Elevation",
+      "category": "Architecture",
+      "description": "3D architectural elevation of a three-story mixed-use building featuring a glazed ground showroom, grey balconies, and vertical fins.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0023-1.jpg"
+    },
+    {
+      "id": "nimage-ext-18",
+      "title": "Tusti Villa Low-Angle Exterior",
+      "category": "Exteriors",
+      "description": "Low-angle exterior shot of the Tusti home emphasizing overhanging wooden eaves, circular skylight cutout, and cascading greenery.",
+      "mediaType": "image",
+      "src": "/images/nimage/IMG-20261118-WA0024-1.jpg"
+    },
+    {
       "id": "nimage-1",
       "title": "Layered LED False Ceiling Fit-Out",
       "category": "Interiors",
