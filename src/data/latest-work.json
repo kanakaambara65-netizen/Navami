@@ -7,54 +7,6 @@
   ],
   "items": [
     {
-      "id": "1",
-      "title": "Modern Architectural Staircase",
-      "category": "Architecture",
-      "description": "Double-height contemporary residence featuring floating oak treads, seamless glass balustrades, and warm architectural step lighting.",
-      "mediaType": "image",
-      "src": "https://images.unsplash.com/photo-1513694203232-719a280e022f?w=800&q=80"
-    },
-    {
-      "id": "2",
-      "title": "Luxury Bathroom & Shower Niche",
-      "category": "Interiors",
-      "description": "Spa-inspired master bath with large-format porcelain slabs, recessed LED shower niches, and brushed brass sanitary fixtures.",
-      "mediaType": "image",
-      "src": "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?w=800&q=80"
-    },
-    {
-      "id": "3",
-      "title": "Custom Kitchen & Geometric Backsplash",
-      "category": "Interiors",
-      "description": "Bespoke modular Italian kitchen with handleless matte cabinetry, quartz waterfall island, and custom geometric tile backsplash.",
-      "mediaType": "image",
-      "src": "https://images.unsplash.com/photo-1556911220-e15b29be8c8f?w=800&q=80"
-    },
-    {
-      "id": "4",
-      "title": "Turnkey Residential Construction",
-      "category": "Construction",
-      "description": "End-to-end G+2 residential villa build with seismic-compliant RCC framing, waterproofed terrace slabs, and supervised milestone execution.",
-      "mediaType": "image",
-      "src": "/images/blankimage.jpg"
-    },
-    {
-      "id": "5",
-      "title": "Contemporary Villa Floating Steps",
-      "category": "Exteriors",
-      "description": "Modern tropical-minimalist villa facade with cantilevered balcony decks, lush perimeter landscaping, and warm evening exterior lighting.",
-      "mediaType": "image",
-      "src": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80"
-    },
-    {
-      "id": "6",
-      "title": "Exterior Natural Stone Cladding",
-      "category": "Exteriors",
-      "description": "Hand-dressed natural sandstone and basalt elevation cladding paired with weather-resistant timber louvers and frameless glass.",
-      "mediaType": "image",
-      "src": "https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=800&q=80"
-    },
-    {
       "id": "nimage-1",
       "title": "Layered LED False Ceiling Fit-Out",
       "category": "Interiors",
