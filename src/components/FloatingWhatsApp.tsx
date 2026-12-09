@@ -7,7 +7,7 @@ export default function FloatingWhatsApp() {
   const [hovered, setHovered] = useState(false);
 
   const whatsappUrl =
-    "https://wa.me/918123943351?text=Hello%20Navami%20Reality%2C%20I%20would%20like%20to%20enquire%20about%20a%20project";
+    "https://wa.me/918904090254?text=Hello%20Navami%20Reality%2C%20I%20would%20like%20to%20enquire%20about%20a%20project";
 
   return (
     <aside aria-label="WhatsApp Quick Contact" className="fixed bottom-6 right-6 z-50 flex items-center gap-3">
@@ -22,7 +22,7 @@ export default function FloatingWhatsApp() {
             className="hidden sm:flex items-center gap-2 bg-[#2f3d4d] text-white px-3.5 py-2 rounded-full shadow-xl border border-[#dbd0be]/40 text-xs font-semibold tracking-wide whitespace-nowrap pointer-events-none"
           >
             <span className="w-2 h-2 rounded-full bg-[#25D366] animate-pulse" />
-            <span>Chat on WhatsApp (+91 8123943351)</span>
+            <span>Chat on WhatsApp (+91 8904090254)</span>
           </motion.div>
         )}
       </AnimatePresence>
@@ -34,7 +34,7 @@ export default function FloatingWhatsApp() {
         rel="noopener noreferrer"
         onMouseEnter={() => setHovered(true)}
         onMouseLeave={() => setHovered(false)}
-        aria-label="Direct WhatsApp Message to Navami Reality (+91 8123943351)"
+        aria-label="Direct WhatsApp Message to Navami Reality (+91 8904090254)"
         className="group relative w-14 h-14 sm:w-15 sm:h-15 rounded-full bg-[#25D366] text-white flex items-center justify-center shadow-2xl hover:shadow-[0_12px_28px_rgba(37,211,102,0.45)] hover:scale-110 active:scale-95 transition-all duration-300 border-2 border-white"
       >
         {/* Subtle breathing radar ring */}

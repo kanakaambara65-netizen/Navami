@@ -37,7 +37,7 @@ const faqs = [
   },
   {
     q: "How can I request a free consultation and project estimation?",
-    a: "Simply send us your site dimensions, location, and family requirements via our contact form, email us at Navami.reality08@gmail.com, or WhatsApp us directly at +91 8123943351. We prepare a detailed, no-obligation estimate within 24 to 48 hours.",
+    a: "Simply send us your site dimensions, location, and family requirements via our contact form, email us at Navami.reality08@gmail.com, or WhatsApp us directly at +91 8904090254. We prepare a detailed, no-obligation estimate within 24 to 48 hours.",
   },
 ];
 
@@ -117,18 +117,18 @@ export default function FaqPage() {
           </p>
           <div className="flex flex-wrap items-center justify-center gap-4">
             <a
-              href="https://wa.me/918123943351?text=Hello%20Navami%20Reality%2C%20I%20have%20a%20question%20about%20my%20site"
+              href="https://wa.me/918904090254?text=Hello%20Navami%20Reality%2C%20I%20have%20a%20question%20about%20my%20site"
               target="_blank"
               rel="noopener noreferrer"
               className="px-9 py-4 rounded-full bg-[#25D366] hover:bg-[#1faa4b] text-white font-bold text-sm sm:text-[15px] uppercase tracking-wider shadow-md transition-all flex items-center gap-2.5 border border-transparent hover:scale-105"
             >
-              <MessageCircle size={17} /> WhatsApp +91 8123943351
+              <MessageCircle size={17} /> WhatsApp +91 8904090254
             </a>
             <a
-              href="tel:8123943351"
+              href="tel:8904090254"
               className="px-9 py-4 rounded-full bg-[#2f3d4d] hover:bg-[#c86931] text-white font-bold text-sm sm:text-[15px] uppercase tracking-wider shadow-md transition-all flex items-center gap-2.5 border border-[#dbd0be]/40 hover:scale-105"
             >
-              <Phone size={16} /> Call 8123943351
+              <Phone size={16} /> Call 8904090254
             </a>
             <a
               href="mailto:Navami.reality08@gmail.com"

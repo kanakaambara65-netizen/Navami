@@ -194,10 +194,10 @@ export default function Navbar() {
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Direct Phone Call Button */}
             <a
-              href="tel:8123943351"
+              href="tel:8904090254"
               className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-white/90 hover:bg-[#c86931] text-[#2f3d4d] hover:text-white border border-[#dbd0be]/70 flex items-center justify-center transition-all shadow-sm hover:shadow-md hover:scale-105 group shrink-0"
               aria-label="Call Navami Reality"
-              title="Call Us Directly (+91 8123943351)"
+              title="Call Us Directly (+91 8904090254)"
             >
               <Phone size={15} strokeWidth={2.2} className="group-hover:rotate-12 transition-transform" />
             </a>
@@ -283,10 +283,10 @@ export default function Navbar() {
 
             <div className="space-y-3">
               <a
-                href="tel:8123943351"
+                href="tel:8904090254"
                 className="w-full py-4 rounded-full border border-[#2f3d4d]/30 text-[#2f3d4d] flex items-center justify-center gap-2 font-bold text-base tracking-wide uppercase hover:bg-white transition-colors"
               >
-                <Phone size={17} /> Call: +91 8123943351
+                <Phone size={17} /> Call: +91 8904090254
               </a>
               <button
                 onClick={() => handleNavClick("/#contact")}

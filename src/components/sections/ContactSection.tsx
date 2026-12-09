@@ -162,16 +162,16 @@ export default function ContactSection() {
               <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-2">
                 <div className="flex flex-wrap items-center gap-5 text-xs text-[#2f3d4d]/75">
                   <a
-                    href="https://wa.me/918123943351?text=Hello%20Navami%20Reality%2C%20I%20would%20like%20to%20enquire%20about%20a%20project"
+                    href="https://wa.me/918904090254?text=Hello%20Navami%20Reality%2C%20I%20would%20like%20to%20enquire%20about%20a%20project"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center gap-1.5 font-bold text-[#2f3d4d] hover:text-[#25D366] transition-colors"
                   >
                     <MessageCircle size={14} className="text-[#25D366]" />
-                    <span>+91 8123943351 (WhatsApp)</span>
+                    <span>+91 8904090254 (WhatsApp)</span>
                   </a>
                   <a
-                    href="tel:8123943351"
+                    href="tel:8904090254"
                     className="flex items-center gap-1.5 hover:text-[#c86931] transition-colors"
                   >
                     <Phone size={13} className="text-[#6d8fa3]" />

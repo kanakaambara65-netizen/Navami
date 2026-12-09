@@ -1,4 +1,5 @@
 import publishedData from "@/data/latest-work.json";
+import { getSupabaseClient } from "@/lib/supabaseClient";
 
 export interface LatestWorkItem {
   id: string;
@@ -31,9 +32,7 @@ export function getPublishedLatestWork(): LatestWorkData {
 }
 
 /**
- * Loads the active categories and items for "Our Latest Work":
- * Uses the local browser draft if present (for instant admin preview),
- * otherwise falls back to the published JSON data.
+ * Loads local browser draft or static JSON fallback.
  */
 export function loadLatestWork(): { data: LatestWorkData; isDraft: boolean } {
   const published = getPublishedLatestWork();
@@ -64,20 +63,104 @@ export function loadLatestWork(): { data: LatestWorkData; isDraft: boolean } {
   return { data: published, isDraft: false };
 }
 
-/**
- * Saves an admin draft to localStorage for immediate preview on the homepage.
- */
 export function saveLatestWorkDraft(data: LatestWorkData): void {
   if (typeof window === "undefined") return;
   window.localStorage.setItem(DRAFT_STORAGE_KEY, JSON.stringify(data));
 }
 
-/**
- * Clears the local browser draft and reverts to `src/data/latest-work.json`.
- */
 export function clearLatestWorkDraft(): LatestWorkData {
   if (typeof window !== "undefined") {
     window.localStorage.removeItem(DRAFT_STORAGE_KEY);
   }
   return getPublishedLatestWork();
+}
+
+/**
+ * Fetches live categories & projects from Supabase when configured.
+ * Falls back to static JSON when Supabase is not configured or has 0 items yet.
+ */
+export async function fetchLiveLatestWork(options?: {
+  allowEmptyItems?: boolean;
+}): Promise<{ data: LatestWorkData; source: "supabase" | "static" }> {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    return { data: loadLatestWork().data, source: "static" };
+  }
+
+  try {
+    const [catRes, itemRes] = await Promise.all([
+      supabase
+        .from("work_categories")
+        .select("name, sort_order")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: true }),
+      supabase
+        .from("work_items")
+        .select("id, title, category, description, media_type, src, poster, sort_order")
+        .order("sort_order", { ascending: true })
+        .order("created_at", { ascending: false }),
+    ]);
+
+    if (catRes.error || itemRes.error) {
+      return { data: loadLatestWork().data, source: "static" };
+    }
+
+    const categories =
+      catRes.data && catRes.data.length > 0
+        ? catRes.data.map((c) => c.name as string)
+        : getPublishedLatestWork().categories;
+
+    const items: LatestWorkItem[] = (itemRes.data || []).map((row) => ({
+      id: row.id as string,
+      title: row.title as string,
+      category: row.category as string,
+      description: (row.description as string) || "",
+      mediaType: (row.media_type as "image" | "video") || "image",
+      src: row.src as string,
+      poster: (row.poster as string | null) || undefined,
+    }));
+
+    if (items.length === 0 && !options?.allowEmptyItems) {
+      return { data: getPublishedLatestWork(), source: "static" };
+    }
+
+    return {
+      data: { categories, items },
+      source: "supabase",
+    };
+  } catch {
+    return { data: loadLatestWork().data, source: "static" };
+  }
+}
+
+/**
+ * Uploads a photo or video file to Supabase Storage bucket `latest-work`
+ * and returns its public CDN URL.
+ */
+export async function uploadMediaToSupabase(file: File): Promise<string> {
+  const supabase = getSupabaseClient();
+  if (!supabase) {
+    throw new Error("Supabase is not configured.");
+  }
+
+  const ext = file.name.split(".").pop()?.toLowerCase() || "bin";
+  const safeBase = file.name
+    .replace(/\.[^/.]+$/, "")
+    .replace(/[^a-zA-Z0-9_-]+/g, "-")
+    .slice(0, 48);
+  const filePath = `${Date.now()}-${safeBase}.${ext}`;
+
+  const { error: uploadError } = await supabase.storage
+    .from("latest-work")
+    .upload(filePath, file, {
+      cacheControl: "31536000",
+      upsert: false,
+    });
+
+  if (uploadError) {
+    throw new Error(uploadError.message);
+  }
+
+  const { data } = supabase.storage.from("latest-work").getPublicUrl(filePath);
+  return data.publicUrl;
 }

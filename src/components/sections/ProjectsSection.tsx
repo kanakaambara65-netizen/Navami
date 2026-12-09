@@ -5,8 +5,8 @@ import { motion, useInView, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { ArrowUpRight, Play, X } from "lucide-react";
 import {
+  fetchLiveLatestWork,
   getPublishedLatestWork,
-  loadLatestWork,
   type LatestWorkData,
   type LatestWorkItem,
 } from "@/lib/latestWorkStore";
@@ -22,8 +22,13 @@ export default function ProjectsSection() {
   const [activeItem, setActiveItem] = useState<LatestWorkItem | null>(null);
 
   useEffect(() => {
-    const { data } = loadLatestWork();
-    setWorkData(data);
+    let active = true;
+    fetchLiveLatestWork().then(({ data }) => {
+      if (active) setWorkData(data);
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   useEffect(() => {

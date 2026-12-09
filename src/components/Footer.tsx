@@ -139,18 +139,18 @@ export default function Footer() {
               <div className="flex items-center gap-2.5">
                 <MessageCircle size={15} className="text-[#93acaa] shrink-0" />
                 <a
-                  href="https://wa.me/918123943351?text=Hello%20Navami%20Reality%2C%20I%20would%20like%20to%20enquire%20about%20a%20project"
+                  href="https://wa.me/918904090254?text=Hello%20Navami%20Reality%2C%20I%20would%20like%20to%20enquire%20about%20a%20project"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="hover:text-white transition-colors"
                 >
-                  +91 8123943351 (WhatsApp)
+                  +91 8904090254 (WhatsApp)
                 </a>
               </div>
               <div className="flex items-center gap-2.5">
                 <Phone size={15} className="text-[#93acaa] shrink-0" />
-                <a href="tel:8123943351" className="hover:text-white transition-colors">
-                  +91 8123943351 (Call)
+                <a href="tel:8904090254" className="hover:text-white transition-colors">
+                  +91 8904090254 (Call)
                 </a>
               </div>
             </div>
@@ -165,12 +165,12 @@ export default function Footer() {
           </div>
           <div className="flex items-center gap-4">
             <a
-              href="https://wa.me/918123943351?text=Hello%20Navami%20Reality%2C%20I%20would%20like%20to%20enquire%20about%20a%20project"
+              href="https://wa.me/918904090254?text=Hello%20Navami%20Reality%2C%20I%20would%20like%20to%20enquire%20about%20a%20project"
               target="_blank"
               rel="noopener noreferrer"
               className="w-8 h-8 rounded-full border border-[#dbd0be]/30 flex items-center justify-center text-[#dbd0be] hover:bg-[#25D366] hover:text-white hover:border-transparent transition-all"
               aria-label="WhatsApp"
-              title="Chat on WhatsApp (+91 8123943351)"
+              title="Chat on WhatsApp (+91 8904090254)"
             >
               <MessageCircle size={14} />
             </a>

@@ -33,7 +33,7 @@ export default function ContactPage() {
     reset();
   };
 
-  const whatsappUrl = `https://wa.me/918123943351?text=${encodeURIComponent(
+  const whatsappUrl = `https://wa.me/918904090254?text=${encodeURIComponent(
     "Hello Navami Reality! I would like to schedule a consultation for my home construction/design project."
   )}`;
 
@@ -83,10 +83,10 @@ export default function ContactPage() {
                 <div>
                   <h4 className="font-sans font-bold text-sm text-[#2f3d4d] dark:text-white">WhatsApp &amp; Direct Line</h4>
                   <a href={whatsappUrl} target="_blank" rel="noopener noreferrer" className="text-sm text-[#25D366] hover:text-[#1faa4b] font-bold block">
-                    +91 8123943351 (WhatsApp)
+                    +91 8904090254 (WhatsApp)
                   </a>
-                  <a href="tel:8123943351" className="text-xs text-[#6d8fa3] hover:text-[#2f3d4d] dark:hover:text-[#dbd0be] font-medium">
-                    Call: +91 8123943351
+                  <a href="tel:8904090254" className="text-xs text-[#6d8fa3] hover:text-[#2f3d4d] dark:hover:text-[#dbd0be] font-medium">
+                    Call: +91 8904090254
                   </a>
                   <p className="text-[11px] text-[#2f3d4d]/60 dark:text-[#dbd0be]/60 mt-0.5">Mon - Sat: 9:00 AM - 8:00 PM</p>
                 </div>
@@ -131,7 +131,7 @@ export default function ContactPage() {
               rel="noopener noreferrer"
               className="w-full py-4.5 px-6 rounded-full bg-[#25D366] hover:bg-[#1faa4b] text-white font-bold text-sm sm:text-base uppercase tracking-wider flex items-center justify-center gap-2.5 shadow-lg transition-all border border-transparent hover:scale-[1.02]"
             >
-              <MessageSquare size={18} /> Chat on WhatsApp (+91 8123943351)
+              <MessageSquare size={18} /> Chat on WhatsApp (+91 8904090254)
             </a>
           </div>
 
